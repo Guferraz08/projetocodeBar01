@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pedidos - CodeBar</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <main class="page-center">
+      <div class="card">
+        <h1 class="page-title">🧾 Pedidos</h1>
+
+        <div th:if="${success}" class="message" style="color: #0f7a1a">
+          ${success}
+        </div>
+        <div th:if="${error}" class="message" style="color: #b91c1c">
+          ${error}
+        </div>
+
+        <div class="links-row">
+          <a th:href="@{/admin}">Voltar</a>
+          <a th:href="@{/pedidos/novo}">+ Novo pedido</a>
+          <a th:href="@{/usuarios}">Ver usuários</a>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Usuário</th>
+              <th>Criado em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="p : ${pedidos}">
+              <td th:text="${p.id}"></td>
+              <td th:text="${p.status}"></td>
+              <td th:text="${p.total}"></td>
+              <td th:text="${p.usuario != null ? p.usuario.email : '-'}"></td>
+              <td th:text="${p.criadoEm}"></td>
+              <td>
+                <div class="table-actions">
+                  <a th:href="@{'/pedidos/' + ${p.id} + '/editar'}">Editar</a>
+                  <form
+                    th:action="@{'/pedidos/' + ${p.id} + '/excluir'}"
+                    method="post"
+                    onsubmit="return confirm('Excluir este pedido?');"
+                    style="display: inline"
+                  >
+                    <button type="submit">Excluir</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

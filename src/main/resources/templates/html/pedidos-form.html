@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title th:text="${pedido.id != null} ? 'Editar pedido' : 'Novo pedido'">
+      Pedidos - CodeBar
+    </title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <main class="page-center">
+      <div class="card card--sm">
+        <h1
+          class="page-title"
+          th:text="${pedido.id != null} ? 'Editar pedido' : 'Novo pedido'"
+        >
+          Novo pedido
+        </h1>
+
+        <div
+          th:if="${error}"
+          class="message"
+          style="color: #b91c1c"
+          th:text="${error}"
+        ></div>
+        <div
+          th:if="${success}"
+          class="message"
+          style="color: #0f7a1a"
+          th:text="${success}"
+        ></div>
+
+        <div class="links-row">
+          <a th:href="@{/pedidos}">Voltar para listagem</a>
+        </div>
+
+        <form
+          th:object="${pedido}"
+          th:action="${pedido.id != null} ? @{'/pedidos/' + ${pedido.id} + '/editar'} : @{/pedidos}"
+          method="post"
+        >
+          <div>
+            <label>Usuário</label>
+            <select th:field="*{usuario}" required>
+              <option value="">Selecione um usuário</option>
+              <option
+                th:each="u : ${usuarios}"
+                th:value="${u.id}"
+                th:text="${u.email}"
+              ></option>
+            </select>
+          </div>
+
+          <div>
+            <label>Status</label>
+            <select th:field="*{status}" required>
+              <option value="">Selecione um status</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Processando">Processando</option>
+              <option value="Concluído">Concluído</option>
+              <option value="Cancelado">Cancelado</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Total</label>
+            <input type="number" th:field="*{total}" step="0.01" required />
+          </div>
+
+          <div style="margin-top: 12px; text-align: center">
+            <button
+              type="submit"
+              th:text="${pedido.id != null} ? 'Salvar alterações' : 'Cadastrar'"
+            >
+              Salvar
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

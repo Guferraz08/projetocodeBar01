@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+
+  <body>
+    <section class="home login-page" style="padding: 0">
+      <div class="login" style="margin: 120px auto">
+        <h1 style="margin-top: 0">Login</h1>
+
+        <form th:action="@{/login}" method="post">
+          <div style="display: none">
+            <input type="hidden" name="username" value="" />
+          </div>
+
+          <label
+            for="email"
+            style="
+              display: block;
+              color: #fff;
+              text-align: left;
+              width: 250px;
+              margin: 0 auto 6px auto;
+            "
+            >Email</label
+          >
+          <input
+            id="email"
+            name="username"
+            type="text"
+            placeholder="Seu email"
+            required
+          />
+
+          <br />
+
+          <label
+            for="senha"
+            style="
+              display: block;
+              color: #fff;
+              text-align: left;
+              width: 250px;
+              margin: 0 auto 6px auto;
+            "
+            >Senha</label
+          >
+          <input
+            id="senha"
+            name="password"
+            type="password"
+            placeholder="Sua senha"
+            required
+          />
+
+          <br />
+
+          <button type="submit">Entrar</button>
+
+          <div
+            th:if="${param.error}"
+            style="margin-top: 10px; color: #b91c1c; text-align: center"
+          >
+            Login inválido. Verifique email e senha.
+          </div>
+
+          <div
+            th:if="${param.logout}"
+            style="margin-top: 10px; color: #0f7a1a; text-align: center"
+          >
+            Você saiu com sucesso.
+          </div>
+        </form>
+
+        <p style="margin-top: 14px">
+          Não tem conta?
+          <a
+            th:href="@{/cadastro}"
+            style="color: var(--color-neutral-0); font-weight: 600"
+            >Cadastre-se</a
+          >
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

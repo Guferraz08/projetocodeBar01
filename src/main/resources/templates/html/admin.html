@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Administrador - CodeBar</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+
+  <body>
+    <header></header>
+
+    <main class="page-center">
+      <div class="card">
+        <h1 class="page-title">Painel Administrativo - CodeBar</h1>
+
+        <p class="message" style="font-size: 1.1rem">
+          Bem-vindo, Administrador!
+        </p>
+
+        <div class="links-row">
+          <a th:href="@{/usuarios}">👥 Usuários</a>
+          <a th:href="@{/pedidos}">🧾 Pedidos</a>
+        </div>
+
+        <div class="links-row">
+          <a th:href="@{/}">🏠 Home</a>
+          <a th:href="@{/login}">🔐 Login</a>
+          <a th:href="@{/cadastro}">✅ Cadastro</a>
+        </div>
+
+        <div style="margin-top: 18px; text-align: center; font-weight: 700">
+          <span th:text="${mensagem}"></span>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

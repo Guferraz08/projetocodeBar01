@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Usuários - CodeBar</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <main class="page-center">
+      <div class="card">
+        <h1 class="page-title">👥 Usuários</h1>
+
+        <div th:if="${success}" class="message" style="color: #0f7a1a">
+          ${success}
+        </div>
+        <div th:if="${error}" class="message" style="color: #b91c1c">
+          ${error}
+        </div>
+
+        <div class="links-row">
+          <a th:href="@{/admin}">Voltar</a>
+          <a th:href="@{/usuarios/novo}">+ Novo usuário</a>
+          <a th:href="@{/pedidos}">Ver pedidos</a>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>CPF</th>
+              <th>Email</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="u : ${usuarios}">
+              <td th:text="${u.id}"></td>
+              <td th:text="${u.cpf}"></td>
+              <td th:text="${u.email}"></td>
+              <td>
+                <div class="table-actions">
+                  <a th:href="@{'/usuarios/' + ${u.id} + '/editar'}">Editar</a>
+                  <form
+                    th:action="@{'/usuarios/' + ${u.id} + '/excluir'}"
+                    method="post"
+                    onsubmit="return confirm('Excluir este usuário?');"
+                    style="display: inline"
+                  >
+                    <button type="submit">Excluir</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

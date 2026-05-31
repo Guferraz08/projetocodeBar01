@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title th:text="${usuario.id != null} ? 'Editar usuário' : 'Novo usuário'">
+      Usuários - CodeBar
+    </title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  </head>
+  <body>
+    <main class="page-center">
+      <div class="card card--sm">
+        <h1
+          class="page-title"
+          th:text="${usuario.id != null} ? 'Editar usuário' : 'Novo usuário'"
+        >
+          Novo usuário
+        </h1>
+
+        <div
+          th:if="${error}"
+          class="message"
+          style="color: #b91c1c"
+          th:text="${error}"
+        ></div>
+        <div
+          th:if="${success}"
+          class="message"
+          style="color: #0f7a1a"
+          th:text="${success}"
+        ></div>
+
+        <div class="links-row">
+          <a th:href="@{/usuarios}">Voltar para listagem</a>
+        </div>
+
+        <form
+          th:object="${usuario}"
+          th:action="${usuario.id != null} ? @{'/usuarios/' + ${usuario.id} + '/editar'} : @{/usuarios}"
+          method="post"
+        >
+          <div>
+            <label>CPF</label>
+            <input type="text" th:field="*{cpf}" required />
+          </div>
+
+          <div>
+            <label>Email</label>
+            <input type="email" th:field="*{email}" required />
+          </div>
+
+          <div>
+            <label>Senha</label>
+            <input type="password" th:field="*{senha}" required />
+          </div>
+
+          <div style="margin-top: 12px; text-align: center">
+            <button
+              type="submit"
+              th:text="${usuario.id != null} ? 'Salvar alterações' : 'Cadastrar'"
+            >
+              Salvar
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

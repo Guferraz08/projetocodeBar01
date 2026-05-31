@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Responsividade -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+    <!-- Favicon -->
+    <link
+      id="icon"
+      rel="icon"
+      type="image/x-icon"
+      th:href="@{/img/favicon.png}"
+    />
+
+    <title>CodeBar</title>
+  </head>
+
+  <body>
+    <!-- Cabeçalho -->
+    <header>
+      <nav class="navbar">
+        <!-- Logo -->
+        <img th:src="@{/img/logo.jpg}" alt="Logo do CodeBar" class="logo" />
+
+        <!-- Botão menu mobile -->
+        <button type="button" class="menubtn" aria-label="Abrir menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Menu -->
+        <ul id="nav-links">
+          <li>
+            <a href="#home">Home</a>
+          </li>
+
+          <li>
+            <a href="#sobre">Sobre nós</a>
+          </li>
+
+          <li>
+            <a href="#cardapio">Cardápio</a>
+          </li>
+
+          <li>
+            <a href="#localizacao" class="icon">
+              Localização
+              <i class="fa-solid fa-location-dot"></i>
+            </a>
+          </li>
+
+          <li>
+            <a href="#contato" class="icon">
+              Contato
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </li>
+
+          <!-- Pedidos -->
+          <li>
+            <a th:href="@{/pedidos}">
+              Pedidos
+              <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="home">
+      <div class="home-content">
+        <h1>Bem-vindo ao CodeBar</h1>
+
+        <p>O melhor bar para programadores e entusiastas de tecnologia!</p>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="sobre">
+      <div class="sobre-titulo">
+        <h2>Sobre Nós</h2>
+      </div>
+
+      <div class="sobre-content">
+        <!-- Texto -->
+        <div class="sobre-texto">
+          <p>
+            O CodeBar é um bar temático criado para reunir programadores,
+            desenvolvedores e entusiastas de tecnologia em um ambiente
+            descontraído e inspirador.
+          </p>
+
+          <p>
+            Oferecemos uma variedade de bebidas e petiscos, além de eventos
+            temáticos, como noites de programação, hackathons e palestras sobre
+            as últimas tendências em tecnologia.
+          </p>
+        </div>
+
+        <!-- Imagem -->
+        <div class="img_sobre">
+          <img
+            th:src="@{/img/Fachada.png}"
+            alt="Imagem do ambiente do CodeBar"
+            class="img-sobre"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio" class="cardapio">
+      <div class="cardapio-content">
+        <h2>Cardápio</h2>
+      </div>
+
+
+      <!-- Carrossel -->
+      <div class="cardapio-carrossel">
+        <!-- Slide 1 -->
+        <div class="slide">
+          <img
+            th:src="@{/img/hamburguer.jpg}"
+
+            alt="Hambúrguer"
+            class="slide-image"/>
+
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img
+            th:src="@{/img/porcao_batata.png}"
+            alt="Porção de batatas fritas"
+            class="slide-image"
+          />
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img
+            th:src="@{/img/PORCAO_FRANGOAP.jpg}"
+            alt="Frango a passarinho"
+            class="slide-image"
+          />
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+          <img th:src="@{/img/BEBIDAS.png}" alt="Bebidas" class="slide-image" />
+        </div>
+
+        <!-- Botão anterior -->
+        <button
+          type="button"
+          class="prev1"
+          aria-label="Slide anterior"
+          onclick="plusSlides(-1)"
+        >
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- Botão próximo -->
+        <button
+          type="button"
+          class="next"
+          aria-label="Próximo slide"
+          onclick="plusSlides(1)"
+        >
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Navegação dos slides -->
+      <div style="text-align: center">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+      </div>
+
+      <!-- Botão PDF -->
+      <button
+        type="button"
+        class="cardapio-btn"
+        onclick="window.open(this.dataset.pdf, '_blank')"
+
+        th:attr="data-pdf=@{/cardapio_doc/Cardapio_CodeBar.pdf}"
+      >
+        CARDÁPIO COMPLETO
+      </button>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="localizacao" class="localizacao">
+      <div class="localizacao-content">
+        <h2>Localização</h2>
+
+        <p>Encontre o CodeBar em nosso endereço:</p>
+
+        <address>
+          Rua Coronel Silva Gomes<br />
+          Bairro Canindé<br />
+          São Paulo - SP<br />
+          CEP: 03029-020
+        </address>
+      </div>
+
+      <!-- Google Maps -->
+      <div class="mapa">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!4v1776982065915!6m8!1m7!1slaLuXHcYBTi1DwMlWFZASw!2m2!1d-23.53070794867765!2d-46.61784331104611!3f320.6488866260428!4f0.9862348623086206!5f0.7820865974627469"
+
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <footer id="contato" class="contato">
+      <div class="contato-content">
+        <h2>Contato</h2>
+
+        <p>Entre em contato conosco no caso de dúvidas:</p>
+
+        <!-- Email -->
+        <a href="mailto:contato@codebar.com" target="_blank">
+          <i class="fa-solid fa-envelope"></i>
+          contato@codebar.com
+        </a>
+
+        <br /><br />
+
+        <!-- Telefone -->
+        <a href="tel:1112345678">
+          <i class="fa-solid fa-phone"></i>
+          (11) 1234-5678
+        </a>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script th:src="@{/js/script.js}"></script>
+  </body>
+</html>
